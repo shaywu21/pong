@@ -1,0 +1,94 @@
+[gd_scene load_steps=10 format=3 uid="uid://bdgoups5invo3"]
+
+[ext_resource type="Texture2D" uid="uid://bgw8nw8seb06d" path="res://assets/images/Background  Grid.png" id="1_ishp6"]
+[ext_resource type="Script" path="res://scripts/game.gd" id="1_tqmlw"]
+[ext_resource type="PackedScene" uid="uid://dm8snqm5dtjcs" path="res://scenes/paddle.tscn" id="2_5ib0p"]
+[ext_resource type="Script" path="res://scripts/player_2_paddle.gd" id="3_0fbx5"]
+[ext_resource type="PackedScene" uid="uid://c0olrolb2mfeb" path="res://scenes/ball.tscn" id="3_56qjq"]
+[ext_resource type="PackedScene" uid="uid://gfybmrwc8ly2" path="res://scenes/pause.tscn" id="5_dyijo"]
+[ext_resource type="FontFile" uid="uid://bdy2ma6duc8rv" path="res://assets/fonts/Micro5-Regular-font.ttf" id="7_kkbxw"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_h88c5"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qc4iw"]
+size = Vector2(32, 538)
+
+[node name="Game" type="Node2D"]
+script = ExtResource("1_tqmlw")
+ball_scene = ExtResource("3_56qjq")
+
+[node name="Player1Score" type="Label" parent="."]
+z_index = 100
+offset_left = 581.0
+offset_top = 128.0
+offset_right = 621.0
+offset_bottom = 199.0
+theme_override_fonts/font = ExtResource("7_kkbxw")
+theme_override_font_sizes/font_size = 70
+text = "0"
+horizontal_alignment = 1
+
+[node name="Player2Score" type="Label" parent="."]
+z_index = 100
+offset_left = 660.0
+offset_top = 128.0
+offset_right = 700.0
+offset_bottom = 199.0
+theme_override_fonts/font = ExtResource("7_kkbxw")
+theme_override_font_sizes/font_size = 70
+text = "0"
+horizontal_alignment = 1
+
+[node name="Background" type="TextureRect" parent="."]
+z_index = -1
+offset_right = 1280.0
+offset_bottom = 720.0
+texture = ExtResource("1_ishp6")
+
+[node name="Walls" type="Node" parent="Background"]
+
+[node name="Boundaries" type="StaticBody2D" parent="Background/Walls"]
+
+[node name="TopWall" type="CollisionShape2D" parent="Background/Walls/Boundaries"]
+position = Vector2(640, 87)
+rotation = 3.14159
+shape = SubResource("WorldBoundaryShape2D_h88c5")
+
+[node name="BotWall" type="CollisionShape2D" parent="Background/Walls/Boundaries"]
+position = Vector2(639, 632)
+shape = SubResource("WorldBoundaryShape2D_h88c5")
+
+[node name="Death" type="Node" parent="Background/Walls"]
+
+[node name="DeathzoneLeft" type="Area2D" parent="Background/Walls/Death"]
+position = Vector2(-46, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Background/Walls/Death/DeathzoneLeft"]
+position = Vector2(133, 359)
+shape = SubResource("RectangleShape2D_qc4iw")
+
+[node name="DeathzoneRight" type="Area2D" parent="Background/Walls/Death"]
+position = Vector2(1061, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Background/Walls/Death/DeathzoneRight"]
+position = Vector2(133, 360)
+shape = SubResource("RectangleShape2D_qc4iw")
+
+[node name="Player1Paddle" parent="." instance=ExtResource("2_5ib0p")]
+position = Vector2(163, 366)
+
+[node name="Player2Paddle" parent="." instance=ExtResource("2_5ib0p")]
+position = Vector2(1117, 366)
+script = ExtResource("3_0fbx5")
+SPEED = 600.0
+
+[node name="Pause" parent="." instance=ExtResource("5_dyijo")]
+visible = false
+offset_left = 640.0
+offset_top = 360.0
+offset_right = 640.0
+offset_bottom = 360.0
+
+[connection signal="ball_spawned" from="." to="Player2Paddle" method="_on_game_ball_spawned"]
+[connection signal="body_entered" from="Background/Walls/Death/DeathzoneLeft" to="." method="_on_deathzone_left_body_entered"]
+[connection signal="body_entered" from="Background/Walls/Death/DeathzoneRight" to="." method="_on_deathzone_right_body_entered"]

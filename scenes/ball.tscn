@@ -1,0 +1,19 @@
+[gd_scene load_steps=5 format=3 uid="uid://c0olrolb2mfeb"]
+
+[ext_resource type="Script" path="res://scripts/ball.gd" id="1_2sw08"]
+[ext_resource type="Texture2D" uid="uid://cp0452fbrdaqq" path="res://assets/images/Ball.png" id="1_pq1in"]
+[ext_resource type="AudioStream" uid="uid://ct3s53qbfshrc" path="res://assets/sound/bounce.wav" id="3_t5cuy"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_irp05"]
+
+[node name="Ball" type="CharacterBody2D"]
+script = ExtResource("1_2sw08")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_pq1in")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_irp05")
+
+[node name="BounceSFX" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_t5cuy")
